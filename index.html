@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Peds Impact Feed – 最新重要論文ニュースサイト</title>
+  <!-- Tailwind (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- React + ReactDOM + Babel (for in-browser JSX) -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    body { background: #f9fafb; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    // ---- Helper ----
+    const classNames = (...classes) => classes.filter(Boolean).join(" ");
+
+    // ---- Data ----
+    const PAPERS = [
+      {
+        id: "omalizumab-multifood-2024",
+        title: "Omalizumab for the Treatment of Multiple Food Allergies",
+        journal: "NEJM",
+        year: 2024,
+        date: "2024-03-07",
+        link: "https://www.nejm.org/doi/full/10.1056/NEJMoa2312382",
+        authors: "Wood RA, et al.",
+        tags: ["アレルギー", "オマリズマブ", "食物アレルギー"],
+        summary:
+          "多施設無作為化二重盲検プラセボ対照試験。1歳以上の多種食物アレルギー患児・若年者を対象に16週間のオマリズマブを投与し、盲検下経口食物負荷（DBPCFC）により耐容量を評価。主要および複数の副次評価項目でプラセボに対して有意な耐容量増加を示し、安全性は既知の抗IgE療法の範囲内であった。",
+        impact:
+          "OITの導入・維持に伴う負担軽減、複数食物への横断的効果による実装可能性の高さから、実地臨床における管理戦略を再設計し得る。",
+        abstract:
+          "背景：多食物アレルギーでは食物ごとの段階的OITが一般的であるが、患者・医療者双方の負担が大きい。目的：抗IgE療法の併用により複数食物に対する閾値の体系的上昇が得られるかを検証。方法：無作為化二重盲検プラセボ対照、多施設、並行群間試験。1歳以上を組み入れ、16週間オマリズマブまたはプラセボを皮下投与。ベースラインおよび治療後にピーナッツ、卵、牛乳等に対するDBPCFCを施行し、事前規定の閾値（例：ピーナッツ≥600 mg）到達、累積耐容量、安全性を評価。結果：主要評価はオマリズマブ群で有意に高率で、複数食物にわたる耐容量上昇が一貫して観察された。有害事象は注射部位反応が主体で軽度〜中等度が多く、新規の安全性シグナルは認めなかった。結論：オマリズマブは多食物アレルギー患児の包括的管理を合理化し、OITの前処置・併用戦略の基盤となり得る。",
+      },
+      {
+        id: "viaskin-epicutaneous-2023",
+        title: "Phase 3 Trial of Epicutaneous Immunotherapy in Toddlers with Peanut Allergy",
+        journal: "NEJM",
+        year: 2023,
+        date: "2023-06-01",
+        link: "https://www.nejm.org/doi/full/10.1056/NEJMoa2212895",
+        authors: "Greenhawt M, et al.",
+        tags: ["アレルギー", "ピーナッツ", "免疫療法"],
+        summary:
+          "1〜3歳のピーナッツアレルギー児を対象とした第3相、無作為化二重盲検プラセボ対照試験。12か月の経皮免疫療法により、DBPCFCで規定した耐容量しきい値到達の割合がプラセボに比して有意に高く、安全性は主に貼付部位反応にとどまった。",
+        impact:
+          "乳幼児期の免疫学的可塑性を活かし、非侵襲かつ外来で実装しやすい治療選択肢として位置付けられる。",
+        abstract:
+          "背景：低年齢層での寛容誘導は長期転帰の改善に寄与し得る。目的：EPITの有効性・安全性の検証。方法：二重盲検プラセボ対照、12か月の貼付レジメン。主要評価はDBPCFCの事前規定閾値到達、主要副次は累積耐容量・安全性。結果：EPIT群で主要評価の達成率が有意に高く、全身性反応は稀で重篤事象は認めず。結論：EPITは乳幼児ピーナッツアレルギーに対する実用性の高い免疫療法である。",
+      },
+      {
+        id: "nirsevimab-harmonie-2023",
+        title: "Nirsevimab for Prevention of Hospitalizations Due to RSV (HARMONIE)",
+        journal: "NEJM",
+        year: 2023,
+        date: "2023-12-21",
+        link: "https://www.nejm.org/doi/full/10.1056/NEJMoa2309189",
+        authors: "Drysdale SB, et al.",
+        tags: ["感染症", "RSV", "予防"],
+        summary:
+          "長時間作用型抗RSV抗体ニルセビマブの単回投与について、実地に近い大規模集団で有効性を検証。RSV下気道感染に伴う入院・重症化を有意に低減し、安全性に新規重大シグナルは認めなかった。",
+        impact:
+          "季節前単回投与による集団レベルの保護が可能で、従来の月1回投与製剤に代わる一次予防としての標準化を後押し。",
+        abstract:
+          "方法：シーズン前に単回投与を受けた乳児群と対照群を比較し、入院、酸素療法、ICU入室を主要アウトカムとして評価。結果：ニルセビマブ投与は入院発生率を有意に低下させ、酸素需要・ICU入室の減少も一貫して示された。安全性は既報と整合。結論：ワクチン導入や母児免疫と補完的に機能しうる公衆衛生戦略である。",
+      },
+      {
+        id: "maternal-rsv-2023",
+        title: "Bivalent Prefusion F Vaccine in Pregnancy to Prevent RSV in Infants (MATISSE)",
+        journal: "NEJM",
+        year: 2023,
+        date: "2023-04-05",
+        link: "https://www.nejm.org/doi/full/10.1056/NEJMoa2216480",
+        authors: "Kampmann B, et al.",
+        tags: ["感染症", "RSV", "妊婦ワクチン"],
+        summary:
+          "妊婦への二価RSV前融合F（preF）ワクチン接種を無作為化プラセボ対照で評価。出生児の生後180日までの重症RSV下気道感染が有意に減少し、母体・胎児の安全性も許容範囲内であった。",
+        impact:
+          "新生児早期の脆弱期間を母児免疫で補完し、ニルセビマブとの層別適用により資源配分の最適化が可能。",
+        abstract:
+          "方法：妊娠第2〜3三半期に対象を割り付け、出生後180日までの乳児RSV-LRTIを追跡。主要転帰は重症LRTI発生。結果：ワクチン群で相対リスクが有意に低下。結論：妊婦接種は乳児のRSV重症化予防に有効で、他の予防選択肢との統合的運用が望ましい。",
+      },
+      {
+        id: "dka-fluids-2018",
+        title: "Clinical Trial of Fluid Infusion Rates for Pediatric DKA",
+        journal: "NEJM",
+        year: 2018,
+        date: "2018-06-14",
+        link: "https://www.nejm.org/doi/full/10.1056/NEJMoa1716816",
+        authors: "Kuppermann N, et al.",
+        tags: ["救急", "内分泌", "DKA"],
+        summary:
+          "液組成（0.9%対0.45%NaCl）と投与速度（速い対遅い）の2×2要因で比較した無作為化試験。主要神経学的転帰および長期神経認知アウトカムに群間差はなく、臨床的に意味のある脳浮腫リスク増加は示されなかった。",
+        impact:
+          "循環再建の躊躇を減らし、標準的補液原則の範囲で安全に実施可能であることを裏付ける。",
+        abstract:
+          "方法：1,255件の小児DKAエピソードを登録し、液組成と速度の組合せで無作為化。主要評価はGCS低下を伴う神経学的悪化、主要副次は6〜12か月の神経認知機能。結果：いずれの比較でも有意差は認められず。結論：小児DKAにおいて適切な量と速度の補液は安全である。",
+      },
+    ];
+
+    // ---- App ----
+    function PedsImpactFeed() {
+      const [query, setQuery] = React.useState("");
+      const [tag, setTag] = React.useState("すべて");
+      const [sort, setSort] = React.useState("new");
+      const [expanded, setExpanded] = React.useState(true);
+      const [papers, setPapers] = React.useState(PAPERS);
+
+      const allTags = React.useMemo(() => {
+        const t = new Set(["すべて"]);
+        papers.forEach((p) => p.tags?.forEach((x) => t.add(x)));
+        return Array.from(t);
+      }, [papers]);
+
+      const filtered = React.useMemo(() => {
+        const q = query.trim().toLowerCase();
+        let items = papers.filter((p) =>
+          (tag === "すべて" || p.tags?.includes(tag)) &&
+          (q === "" ||
+            p.title.toLowerCase().includes(q) ||
+            p.summary.toLowerCase().includes(q) ||
+            p.journal.toLowerCase().includes(q) ||
+            (p.authors || "").toLowerCase().includes(q) ||
+            (p.tags || []).join(" ").toLowerCase().includes(q))
+        );
+        items.sort((a, b) => (sort === "new" ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date)));
+        return items;
+      }, [query, tag, sort, papers]);
+
+      return (
+        <div className="min-h-screen bg-gray-50">
+          <header className="sticky top-0 z-10 backdrop-blur bg-white/80 border-b">
+            <div className="max-w-5xl mx-auto px-4 py-4 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+              <div>
+                <h1 className="text-2xl md:text-3xl font-bold tracking-tight">Peds Impact Feed</h1>
+                <p className="text-sm text-gray-600">小児科臨床における重要論文（過去10年以内）を厳選し、学術的かつ詳細なABSTRACT付きで掲載</p>
+              </div>
+              <div className="flex flex-col sm:flex-row gap-2 w-full md:w-auto">
+                <input
+                  type="search"
+                  placeholder="検索（例：RSV／発熱乳児／肺炎／てんかん）"
+                  className="w-full sm:w-72 rounded-xl border px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                />
+                <select
+                  className="rounded-xl border px-3 py-2 bg-white"
+                  value={tag}
+                  onChange={(e) => setTag(e.target.value)}
+                >
+                  {allTags.map((t) => (
+                    <option key={t} value={t}>{t}</option>
+                  ))}
+                </select>
+                <select
+                  className="rounded-xl border px-3 py-2 bg-white"
+                  value={sort}
+                  onChange={(e) => setSort(e.target.value)}
+                >
+                  <option value="new">新しい順</option>
+                  <option value="old">古い順</option>
+                </select>
+                <button
+                  className={classNames(
+                    "rounded-xl border px-3 py-2",
+                    expanded ? "bg-indigo-600 text-white border-indigo-600" : "bg-white"
+                  )}
+                  onClick={() => setExpanded((v) => !v)}
+                  title="要約の詳細表示切替"
+                >
+                  {expanded ? "簡潔表示" : "詳細表示"}
+                </button>
+              </div>
+            </div>
+          </header>
+
+          <main className="max-w-5xl mx-auto px-4 pb-16">
+            <div className="grid gap-4 pt-4">
+              {filtered.map((p) => (
+                <article key={p.id} className="group bg-white rounded-2xl p-5 shadow-sm border hover:shadow-md transition">
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="text-xs font-medium text-indigo-700 bg-indigo-50 px-2 py-1 rounded-full">{p.journal} • {new Date(p.date).getFullYear?.() || p.year}</div>
+                    <div className="flex gap-2 flex-wrap justify-end">
+                      {p.tags?.map((t) => (
+                        <span key={t} className="text-xs text-gray-700 bg-gray-100 px-2 py-1 rounded-full">{t}</span>
+                      ))}
+                    </div>
+                  </div>
+                  <h2 className="mt-2 text-lg md:text-xl font-semibold leading-snug">
+                    <a href={p.link} target="_blank" rel="noreferrer" className="hover:underline decoration-2 decoration-indigo-500">
+                      {p.title}
+                    </a>
+                  </h2>
+                  <p className="mt-1 text-sm text-gray-600">{p.authors}</p>
+                  <p className="mt-3 text-[15px] leading-relaxed">{p.summary}</p>
+                  <div className="mt-3 p-3 bg-indigo-50 rounded-xl border border-indigo-100">
+                    <div className="text-xs uppercase tracking-wide text-indigo-700 font-semibold">Clinical Impact</div>
+                    <p className="text-sm text-indigo-900 mt-1">{p.impact}</p>
+                  </div>
+                  <div className="mt-4 p-4 bg-gray-50 rounded-xl border">
+                    <div className="text-xs uppercase tracking-wide text-gray-600 font-semibold">ABSTRACT</div>
+                    <p className="text-sm mt-2 whitespace-pre-line">{p.abstract}</p>
+                  </div>
+                  <div className="mt-3 text-sm text-gray-500">{p.date}</div>
+                </article>
+              ))}
+            </div>
+
+            <footer className="mt-10 text-xs text-gray-500 leading-relaxed">
+              <p>
+                出典リンクは各カードのタイトルから原著へ直接遷移します。内容は論文抄録の翻訳・要約であり、正確な情報は必ず原文を参照してください。
+              </p>
+            </footer>
+          </main>
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<PedsImpactFeed />);
+  </script>
+</body>
+</html>
